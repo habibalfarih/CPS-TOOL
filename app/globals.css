@@ -1,0 +1,375 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Professional color palette for CPS tool */
+:root {
+  /* Base colors - Clean whites and slate greys */
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.15 0.01 250);
+
+  /* Card colors */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.01 250);
+
+  /* Popover colors */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 250);
+
+  /* Primary - Sophisticated slate for professional feel */
+  --primary: oklch(0.25 0.02 250);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Secondary - Soft blue-grey */
+  --secondary: oklch(0.95 0.01 240);
+  --secondary-foreground: oklch(0.25 0.02 250);
+
+  /* Muted - Light neutrals */
+  --muted: oklch(0.96 0.005 240);
+  --muted-foreground: oklch(0.5 0.01 240);
+
+  /* Accent - Sky blue for sustainability theme */
+  --accent: oklch(0.92 0.03 230);
+  --accent-foreground: oklch(0.25 0.02 250);
+
+  /* Destructive - Muted red */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  /* Border colors */
+  --border: oklch(0.9 0.005 240);
+  --input: oklch(0.9 0.005 240);
+  --ring: oklch(0.5 0.08 230);
+
+  /* Chart colors - Sustainability themed */
+  --chart-1: oklch(0.6 0.12 200);
+  --chart-2: oklch(0.55 0.15 165);
+  --chart-3: oklch(0.65 0.1 140);
+  --chart-4: oklch(0.7 0.12 220);
+  --chart-5: oklch(0.5 0.1 180);
+
+  --radius: 0.75rem;
+
+  /* Sidebar colors */
+  --sidebar: oklch(0.99 0 0);
+  --sidebar-foreground: oklch(0.15 0.01 250);
+  --sidebar-primary: oklch(0.25 0.02 250);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.96 0.005 240);
+  --sidebar-accent-foreground: oklch(0.25 0.02 250);
+  --sidebar-border: oklch(0.9 0.005 240);
+  --sidebar-ring: oklch(0.5 0.08 230);
+}
+
+.dark {
+  --background: oklch(0.15 0.01 250);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.18 0.01 250);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.15 0.01 250);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.85 0.02 230);
+  --primary-foreground: oklch(0.15 0.01 250);
+  --secondary: oklch(0.25 0.02 250);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.25 0.02 250);
+  --muted-foreground: oklch(0.65 0.01 240);
+  --accent: oklch(0.3 0.03 230);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.5 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.3 0.02 250);
+  --input: oklch(0.3 0.02 250);
+  --ring: oklch(0.6 0.12 230);
+  --chart-1: oklch(0.55 0.15 230);
+  --chart-2: oklch(0.6 0.18 165);
+  --chart-3: oklch(0.65 0.12 140);
+  --chart-4: oklch(0.58 0.15 220);
+  --chart-5: oklch(0.52 0.12 180);
+  --sidebar: oklch(0.18 0.01 250);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.85 0.02 230);
+  --sidebar-primary-foreground: oklch(0.15 0.01 250);
+  --sidebar-accent: oklch(0.25 0.02 250);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.3 0.02 250);
+  --sidebar-ring: oklch(0.6 0.12 230);
+}
+
+/* Added custom CSS animations for floating clouds */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(60px, 15px);
+  }
+  50% {
+    transform: translate(100px, 30px);
+  }
+  75% {
+    transform: translate(40px, 20px);
+  }
+}
+
+@keyframes float-slower {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-40px, 20px);
+  }
+  50% {
+    transform: translate(-80px, 40px);
+  }
+  75% {
+    transform: translate(-30px, 25px);
+  }
+}
+
+@keyframes float-medium {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(70px, -10px);
+  }
+  50% {
+    transform: translate(120px, -25px);
+  }
+  75% {
+    transform: translate(50px, -15px);
+  }
+}
+
+@keyframes float-slowest {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-30px, 15px);
+  }
+  50% {
+    transform: translate(-60px, 35px);
+  }
+  75% {
+    transform: translate(-25px, 20px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Font configuration for Inter and Playfair Display */
+@theme inline {
+  --font-sans: "var(--font-inter)", "Inter", system-ui, sans-serif;
+  --font-serif: "var(--font-playfair)", "Playfair Display", serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom animation utilities for clouds and content - properly configured for Tailwind v4 */
+  --animate-float-slow: float-slow 40s ease-in-out infinite;
+  --animate-float-slower: float-slower 50s ease-in-out infinite;
+  --animate-float-medium: float-medium 45s ease-in-out infinite;
+  --animate-float-slowest: float-slowest 55s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.8s ease-out;
+  --animate-fade-in-up: fade-in-up 0.6s ease-out backwards;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ================================
+   CLOUD VISUAL LAYER (MINIMAL FIX)
+================================ */
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  width: 280px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 9999px;
+  filter: blur(2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+}
+
+.cloud-1 {
+  top: 18%;
+  left: -20%;
+  animation: var(--animate-float-slow);
+}
+
+.cloud-2 {
+  top: 32%;
+  left: -25%;
+  opacity: 0.5;
+  animation: var(--animate-float-medium);
+}
+
+.cloud-3 {
+  top: 48%;
+  left: -30%;
+  opacity: 0.4;
+  animation: var(--animate-float-slower);
+}
+
+.cloud-4 {
+  top: 62%;
+  left: -35%;
+  opacity: 0.35;
+  animation: var(--animate-float-slowest);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* ================================
+   PRINT STYLES FOR PDF EXPORT
+================================ */
+@media print {
+  /* Hide elements that shouldn't appear in PDF */
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Ensure proper page breaks */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Optimize spacing for print */
+  .max-w-6xl {
+    max-width: 100% !important;
+  }
+
+  /* Remove shadows and blur effects for print clarity */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Ensure cards print with borders */
+  [class*="Card"] {
+    border: 1px solid #e2e8f0 !important;
+    page-break-inside: avoid;
+  }
+
+  /* Optimize images for print */
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  /* Ensure proper text colors for print */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: black !important;
+    page-break-after: avoid;
+  }
+
+  p,
+  li,
+  span {
+    color: #1e293b !important;
+  }
+
+  /* Remove animations for PDF */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Ensure badges are visible */
+  [class*="Badge"] {
+    border: 1px solid #059669 !important;
+  }
+
+  /* Optimize gradient backgrounds for print */
+  [class*="gradient"] {
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  /* Page break handling */
+  .mb-6,
+  .mb-12 {
+    page-break-inside: avoid;
+  }
+}
